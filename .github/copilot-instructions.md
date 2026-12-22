@@ -2,53 +2,128 @@
 
 ## Mod Overview and Purpose
 
-**Traps Plus (Continued)** is a RimWorld mod that aims to enhance the gameplay experience by adding new, improved, and versatile traps to the game. The mod focuses on providing higher-quality textures and allowing players to select between new and old textures for a more personalized experience.
+Traps Plus (Continued) is an update to the original Traps mod, adding more variety and quality to traps in the RimWorld universe. The mod introduces several new trap types and enhances the existing ones with better textures and features.
 
 ## Key Features and Systems
 
-- **Higher Quality Textures:** The mod includes enhanced textures for all traps, thanks to Jabbamonkey's contributions. Players can toggle between new and old textures by rotating the trap before placing it.
-- **Additional Traps:** The mod adds several new traps to the game, including:
-  - Bear Trap (Rearmable)
-  - Spikes
-  - Caltrops
-  - Body Crusher (Rearmable)
-  - Body Slicer (Rearmable)
-  - Heat Pad (Powered)
-  - Freeze Pad (Powered)
-  - Saws (Powered)
-- **Modular Design:** The mod is designed to be easily expandable, with plans to add more traps in the future.
+### Traps
+
+- **Bear Trap (Rearmable)**: A trap that can be reactivated after use.
+- **Spikes**: A basic trap that causes damage on contact.
+- **Caltrops**: A trap that deals damage to pawns and can be set in groups.
+- **Body Crusher (Rearmable)**: A powerful trap that crushes the body of a pawn.
+- **Body Slicer (Rearmable)**: A trap that slices the body of a pawn.
+- **Heat Pad (Powered)**: A powered trap that burns pawns.
+- **Freeze Pad (Powered)**: A powered trap that freezes pawns.
+- **Saws (Powered)**: A powered trap that cuts through pawns.
+
+### Texture Options
+
+Users can choose between new and old textures for traps by rotating the trap before placing it.
 
 ## Coding Patterns and Conventions
 
-- **Consistent Naming Conventions:** Use PascalCase for class names and methods, and camelCase for local variables and parameters.
-- **Code Organization:** Maintain a clean and organized codebase by grouping related classes and methods together.
-- **Documentation:** Provide clear comments and documentation for complex logic and methods to ensure maintainability.
+### C# Files
+
+- **Naming Conventions**: Class and method names follow PascalCase.
+- **Documentation**: All public methods and classes should be documented with XML comments.
+- **Error Handling**: Proper error handling is implemented to ensure mod stability.
+
+### XML Files
+
+- **Structure**: XML files follow the RimWorld XML structure and conventions.
+- **Namespace**: Ensure all XML files include the correct namespace.
 
 ## XML Integration
 
-- **Def Files:** The mod uses XML files to define new game elements such as traps and their properties.
-- **Patch Files:** The mod utilizes XML patch files to modify existing game mechanics and integrate new traps seamlessly.
+### BetaTraps.xml
+
+This XML file integrates with the Dorely.BetaTraps mod to add new traps to the game.
+
+xml
+<Defs>
+  <Def type="ThingDef">
+    <defName>BearTrap</defName>
+    <label>Bear Trap</label>
+    <description>A trap that can be reactivated after use.</description>
+    <category>Trap</category>
+    <thingClass>Building_BearTrap</thingClass>
+  </Def>
+  <!-- Other trap definitions -->
+</Defs>
+
+
+### Hediffs_Trap.xml
+
+This XML file defines new hediffs for traps.
+
+xml
+<Defs>
+  <Def type="HediffDef">
+    <defName>TrapDamage</defName>
+    <label>Trap Damage</label>
+    <description>Damage caused by a trap.</description>
+    <stages>
+      <HediffStage>
+        <label>Light</label>
+        <severity>0.25</severity>
+      </HediffStage>
+      <!-- Other stages -->
+    </stages>
+  </Def>
+  <!-- Other hediff definitions -->
+</Defs>
+
+
+### Buildings_Security.xml
+
+This XML file defines new building definitions for traps.
+
+xml
+<Defs>
+  <Def type="ThingDef">
+    <defName>BodyCrusherTrap</defName>
+    <label>Body Crusher Trap</label>
+    <description>A powerful trap that crushes the body of a pawn.</description>
+    <category>Trap</category>
+    <thingClass>Building_BodyCrusherTrap</thingClass>
+  </Def>
+  <!-- Other building definitions -->
+</Defs>
+
 
 ## Harmony Patching
 
-- **Harmony Patches:** Use Harmony patching to modify existing game code without altering the original source files. This ensures compatibility with future game updates.
-- **Patch Naming Conventions:** Name patch methods and classes clearly to indicate their purpose and impact on the game.
+Harmony patches are used to modify existing RimWorld game code without altering the original files.
+
+### Example Patch
+
+csharp
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+[HarmonyPatch(typeof(Building_BearTrap), "SpringSub")]
+public class Patch_Building_BearTrap_SpringSub
+{
+    [HarmonyPostfix]
+    public static void Postfix(Building_BearTrap __instance, Pawn victim)
+    {
+        // Custom code to modify the behavior of the bear trap
+    }
+}
+
 
 ## Suggestions for Copilot
 
-- **Code Templates:** Provide code templates for new traps and classes to streamline the development process.
-- **XML Snippets:** Include XML snippets for defining new game elements and patches to save time and reduce errors.
-- **Example Patches:** Share example Harmony patches for modifying game behavior, such as adjusting trap mechanics or adding new features.
-- **Texture Guidelines:** Provide guidelines and best practices for creating and integrating high-quality textures for new traps.
+1. **Texture Development**: Help in creating high-quality textures for new traps.
+2. **XML Definitions**: Assist in writing and maintaining XML definitions for new traps and hediffs.
+3. **C# Code**: Help in developing new trap types and modifying existing ones.
+4. **Harmony Patches**: Assist in creating and maintaining harmony patches to extend or modify game behavior.
+5. **Error Handling**: Provide guidance on implementing robust error handling in the mod.
+6. **Documentation**: Help in writing clear and concise documentation for new features and changes.
 
-## Additional Information
-
-- **Dependencies:** Ensure that the mod is compatible with the following dependencies:
-  - Dorely.BetaTraps
-  - UnlimitedHugs.HugsLib
-- **Error Reporting:** If you encounter any issues, please report them using the Discord channel or the GitHub repository, following the provided guidelines.
-
-By following these instructions, developers can contribute effectively to the Traps Plus (Continued) mod and help enhance the RimWorld experience for players worldwide.
+By following these guidelines, you can contribute effectively to the Traps Plus (Continued) mod and enhance the gaming experience for RimWorld players.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -59,9 +134,19 @@ By following these instructions, developers can contribute effectively to the Tr
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
-- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
-- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+- Use SonarQubeMCP to query SonarQube issues and quality gates for this project before addressing SonarQube findings.
+- Use RimworldMCP to inspect RimWorld logs, exceptions, loaded mods, and game definitions when relevant.
+- Use ModIssuesMCP's `get_mod_issues` tool to retrieve this mod's Trello issues when requested. Pass the absolute mod root containing `About\About.xml` as `mod_path`, not the `Source` folder; if unsure, ask the user. Check the freshness metadata; cached issues may not be current.
+- MCP tools may require enabling or approval in Visual Studio. Report unavailable tools or errors rather than guessing results.
 

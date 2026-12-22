@@ -1,5 +1,8 @@
 # Changelog for TrapsPlus
 
+1.7.1 - Updated dependency since its only BetaTraps required HugsLib
+
+
 1.7.0 - Mod updated for 1.7 and passed autotests
 Used DeepL to update translations for German, ChineseSimplified, French
 
